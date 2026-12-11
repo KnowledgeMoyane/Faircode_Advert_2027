@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Faircode extra lessons for University of Johannesburg Computer Sciences and Informatics students. Three sessions per week, practical coding, theory and exam preparation.">
+  <title>Faircode Tutorials | Computer Sciences & Informatics</title>
+  <link rel="icon" type="image/png" href="faircode-logo-transparent.png">
+  <style>
+    :root{--cream:#f3f0e5;--ink:#11110f;--muted:#77756e;--orange:#087fe3;--white:#fff;--line:#e4e0d5}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 64px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;flex:0 0 auto}.brand img{display:block;width:82px;height:68px;object-fit:contain;object-position:center}
+    nav{display:flex;gap:34px;font-size:13px;color:#4c4a44}
+    .nav-actions{display:flex;align-items:center;gap:18px;font-size:13px}
+    .pill{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;border-radius:30px;background:#090909;color:white;font-weight:700}
+    .hero{padding:72px 0 42px;max-width:760px}
+    .eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--orange);text-transform:uppercase;margin-bottom:17px}
+    h1{font-family:Impact,'Arial Narrow',Arial,sans-serif;text-transform:uppercase;font-size:clamp(43px,6.2vw,76px);line-height:.94;letter-spacing:-1.8px;margin:0 0 18px;max-width:780px}
+    .hero p{max-width:590px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .notice{display:inline-flex;margin-top:22px;padding:10px 15px;border:1px solid #c8ddf5;border-radius:8px;background:#f1f7ff;color:#174a80;font-size:12px;font-weight:700}
+    .filters{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:14px;align-items:end;margin:28px 0 42px}
+    .field label{display:block;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin:0 0 9px 8px}
+    .field select,.field input{height:49px;width:100%;border:0;border-radius:13px;background:white;padding:0 15px;font:13px Arial;color:#24231f;outline:1px solid transparent}
+    .field select:focus,.field input:focus{outline-color:var(--orange)}
+    .filter-button{height:49px;border:0;border-radius:13px;padding:0 20px;background:#111;color:#fff;font-weight:700;cursor:pointer}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .section-head h2{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:27px;text-transform:uppercase;margin:0;letter-spacing:-.3px}
+    .section-head span{font-size:12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .package{background:#fff;border-radius:19px;overflow:hidden;min-height:255px;display:flex;flex-direction:column;box-shadow:0 5px 20px #2520150a;transition:transform .2s,box-shadow .2s;border:1px solid #eeeae0}
+    .package:hover{transform:translateY(-4px);box-shadow:0 12px 28px #25201516}
+    .package-top{height:118px;background:linear-gradient(135deg,#191b1b,#414744);color:#fff;padding:20px;position:relative;overflow:hidden}
+    .package-top:after{content:"</>";position:absolute;right:18px;bottom:-21px;font-weight:900;font-size:95px;color:#ffffff12;letter-spacing:-9px}
+    .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff30;border-radius:30px;padding:6px 10px;font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+    .module-code{position:absolute;left:20px;bottom:17px;font-size:22px;font-weight:900;letter-spacing:-.7px}
+    .package-body{padding:17px 18px 16px;display:flex;flex-direction:column;flex:1}
+    .package-title{font-size:16px;font-weight:800;margin:0 0 6px}
+    .package-sub{font-size:11px;color:var(--muted);margin:0 0 15px}
+    .price-row{display:flex;justify-content:space-between;align-items:end;margin-top:auto}
+    .price{font-size:24px;font-weight:900;letter-spacing:-1px}
+    .price small{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:0}
+    .whatsapp{background:var(--orange);color:#fff;border:0;border-radius:30px;padding:10px 14px;font-size:11px;font-weight:800;cursor:pointer}
+    .package-link{display:block}
+    .empty{display:none;padding:35px;text-align:center;color:var(--muted);background:#fff;border-radius:16px}
+    .more{text-align:center;padding:32px 0 62px}
+    .more a{display:inline-flex;background:var(--orange);color:#fff;padding:14px 29px;border-radius:30px;font-size:12px;font-weight:800}
+    .white-section{background:#fff;padding:82px 0}
+    .center{text-align:center}
+    .center h2{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(36px,5vw,55px);text-transform:uppercase;line-height:1;margin:0 0 12px}
+    .center>p{max-width:650px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.7}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px;text-align:left}
+    .feature{border:1px solid var(--line);border-radius:16px;padding:25px}
+    .feature .num{font-size:11px;color:var(--orange);font-weight:900;letter-spacing:1px}
+    .feature h3{font-size:18px;margin:13px 0 8px}
+    .feature p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+    .proof{background:#171817;color:#fff;padding:60px 0}
+    .proof-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
+    .proof h2{font-family:Impact,'Arial Narrow',Arial,sans-serif;text-transform:uppercase;font-size:36px;margin:0 0 10px}
+    .proof p{color:#c6c6c0;font-size:13px;line-height:1.7;max-width:620px;margin:0}
+    .rate{text-align:center;min-width:170px}
+    .rate strong{display:block;color:#ff895f;font-size:48px;letter-spacing:-2px}
+    .rate span{font-size:11px;color:#ddd}
+    .start{padding:60px 0;text-align:center}
+    .start h2{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:38px;text-transform:uppercase;margin:0 0 10px}
+    .start p{color:var(--muted);font-size:13px;margin:0 0 22px}
+    .start .pill{background:var(--orange)}
+    .disclaimer{background:#f1f7ff;border:1px solid #c8ddf5;border-radius:13px;padding:18px 20px;margin:0 auto 28px;max-width:900px;text-align:left;color:#174a80;font-size:11px;line-height:1.7}
+    footer{background:#111;color:#fff;padding:28px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:11px;color:#aaa}
+    footer .brand img{filter:none;opacity:1}
+    @media(max-width:800px){.wrap{width:min(100% - 36px,600px)}nav{display:none}.filters{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,1fr)}.proof-inner{align-items:flex-start;flex-direction:column}.rate{text-align:left}}
+    @media(max-width:540px){header{height:68px}.nav-actions{gap:10px}.nav-actions>a:first-child{display:none}.hero{padding:48px 0 30px}h1{font-size:49px}.filters{grid-template-columns:1fr 1fr;gap:10px}.filter-button{grid-column:span 2}.grid{grid-template-columns:1fr}.package{min-height:240px}.features{grid-template-columns:1fr}.white-section{padding:62px 0}.footer-inner{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="Faircode Tutorials home"><img src="faircode-logo-transparent.png" alt="Faircode Tutorials logo"></a>
+    <nav aria-label="Main navigation">
+      <a href="#">Home</a><a href="#packages">Packages</a><a href="#what-we-offer">What We Offer</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions"><a href="#packages">Explore lessons</a><a class="pill" href="https://wa.me/27710129549?text=Hi%20Faircode%2C%20I%20would%20like%20to%20enquire%20about%20your%20tutorials.">Enquire now</a></div>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <div class="hero">
+        <div class="eyebrow">Faircode · Extra lessons & academic support</div>
+        <h1>Build your skills.<br>Understand the code.</h1>
+        <p>Extra tutorials for University of Johannesburg Computer Sciences and Informatics students. Strengthen your understanding, practise coding and prepare with confidence for your exams.</p>
+        <div class="notice">NEW INTAKE · CLASSES START 27 JANUARY 2027</div>
+      </div>
+
+      <div class="filters" id="packages">
+        <div class="field"><label for="search">Looking for</label><input id="search" type="search" placeholder="Search a module (e.g. Computer Sciences)"></div>
+        <div class="field"><label for="category">Programme</label><select id="category"><option value="all">All modules</option><option value="computer">Computer Sciences</option><option value="informatics">Informatics</option></select></div>
+        <div class="field"><label for="price">Monthly price</label><select id="price"><option value="all">All prices</option><option value="300">R300 per month</option></select></div>
+        <button class="filter-button" id="clear">Clear filters</button>
+      </div>
+
+      <div class="section-head"><h2>Monthly lesson packages</h2><span id="count">6 packages available</span></div>
+      <div class="grid" id="packageGrid">
+        <a class="package package-link" data-category="computer" data-name="Computer Sciences 1A" href="https://wa.me/27710129549?text=Hi%20Faircode%2C%20I%27m%20interested%20in%20the%20Computer%20Sciences%201A%20monthly%20package%20(R300%2Fmonth).%20Please%20send%20me%20more%20information.">
+          <div class="package-top"><span class="tag">Computer Sciences</span><div class="module-code">CS 1A</div></div><div class="package-body"><h3 class="package-title">Computer Sciences 1A</h3><p class="package-sub">Monthly tutorial package · 3 sessions per week</p><div class="price-row"><div class="price">R300 <small>/ month</small></div><span class="whatsapp">Enquire on WhatsApp ↗</span></div></div>
+        </a>
+        <a class="package package-link" data-category="computer" data-name="Computer Sciences 1B" href="https://wa.me/27710129549?text=Hi%20Faircode%2C%20I%27m%20interested%20in%20the%20Computer%20Sciences%201B%20monthly%20package%20(R300%2Fmonth).%20Please%20send%20me%20more%20information.">
+          <div class="package-top"><span class="tag">Computer Sciences</span><div class="module-code">CS 1B</div></div><div class="package-body"><h3 class="package-title">Computer Sciences 1B</h3><p class="package-sub">Monthly tutorial package · 3 sessions per week</p><div class="price-row"><div class="price">R300 <small>/ month</small></div><span class="whatsapp">Enquire on WhatsApp ↗</span></div></div>
+        </a>
+        <a class="package package-link" data-category="computer" data-name="Computer Sciences 2A" href="https://wa.me/27710129549?text=Hi%20Faircode%2C%20I%27m%20interested%20in%20the%20Computer%20Sciences%202A%20monthly%20package%20(R300%2Fmonth).%20Please%20send%20me%20more%20information.">
+          <div class="package-top"><span class="tag">Computer Sciences</span><div class="module-code">CS 2A</div></div><div class="package-body"><h3 class="package-title">Computer Sciences 2A</h3><p class="package-sub">Monthly tutorial package · 3 sessions per week</p><div class="price-row"><div class="price">R300 <small>/ month</small></div><span class="whatsapp">Enquire on WhatsApp ↗</span></div></div>
+        </a>
+        <a class="package package-link" data-category="computer" data-name="Computer Sciences 2B" href="https://wa.me/27710129549?text=Hi%20Faircode%2C%20I%27m%20interested%20in%20the%20Computer%20Sciences%202B%20monthly%20package%20(R300%2Fmonth).%20Please%20send%20me%20more%20information.">
+          <div class="package-top"><span class="tag">Computer Sciences</span><div class="module-code">CS 2B</div></div><div class="package-body"><h3 class="package-title">Computer Sciences 2B</h3><p class="package-sub">Monthly tutorial package · 3 sessions per week</p><div class="price-row"><div class="price">R300 <small>/ month</small></div><span class="whatsapp">Enquire on WhatsApp ↗</span></div></div>
+        </a>
+        <a class="package package-link" data-category="informatics" data-name="Informatics 2A" href="https://wa.me/27710129549?text=Hi%20Faircode%2C%20I%27m%20interested%20in%20the%20Informatics%202A%20monthly%20package%20(R300%2Fmonth).%20Please%20send%20me%20more%20information.">
+          <div class="package-top"><span class="tag">Informatics</span><div class="module-code">INF 2A</div></div><div class="package-body"><h3 class="package-title">Informatics 2A</h3><p class="package-sub">Monthly tutorial package · 3 sessions per week</p><div class="price-row"><div class="price">R300 <small>/ month</small></div><span class="whatsapp">Enquire on WhatsApp ↗</span></div></div>
+        </a>
+        <a class="package package-link" data-category="informatics" data-name="Informatics 2B" href="https://wa.me/27710129549?text=Hi%20Faircode%2C%20I%27m%20interested%20in%20the%20Informatics%202B%20monthly%20package%20(R300%2Fmonth).%20Please%20send%20me%20more%20information.">
+          <div class="package-top"><span class="tag">Informatics</span><div class="module-code">INF 2B</div></div><div class="package-body"><h3 class="package-title">Informatics 2B</h3><p class="package-sub">Monthly tutorial package · 3 sessions per week</p><div class="price-row"><div class="price">R300 <small>/ month</small></div><span class="whatsapp">Enquire on WhatsApp ↗</span></div></div>
+        </a>
+      </div>
+      <div class="empty" id="empty">No packages match your search. Try another module name or clear the filters.</div>
+      <div class="more"><a href="https://wa.me/27710129549?text=Hi%20Faircode%2C%20please%20send%20me%20information%20about%20your%20Computer%20Sciences%20and%20Informatics%20tutorials.">Ask about a package</a></div>
+    </section>
+
+    <section class="white-section" id="what-we-offer">
+      <div class="wrap center">
+        <h2>What we offer</h2>
+        <p>Our lessons focus on helping you understand the work and apply it. Each package includes three sessions every week, with support across the key areas below.</p>
+        <div class="features">
+          <article class="feature"><div class="num">01 / UNDERSTAND</div><h3>Theory explanation</h3><p>Break down module concepts and topics in a clear, approachable way so you can build a stronger foundation.</p></article>
+          <article class="feature"><div class="num">02 / PRACTISE</div><h3>Practical coding lessons</h3><p>Work through programming concepts and coding exercises, and develop confidence applying what you have learned.</p></article>
+          <article class="feature"><div class="num">03 / PREPARE</div><h3>Exam preparation</h3><p>Revise important concepts, practise problem-solving and prepare for assessments and examinations.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof">
+      <div class="wrap proof-inner">
+        <div><h2>Learn from experience.</h2><p>Faircode tutorials are facilitated by someone who studied Computer Sciences, completed these modules and passed them. The aim is to share practical understanding and help fellow students navigate their coursework.</p></div>
+        <div class="rate"><strong>100%</strong><span>Pass rate recorded in the past year*</span></div>
+      </div>
+    </section>
+
+    <section class="wrap start" id="faq">
+      <h2>Your next step starts here.</h2>
+      <p>Classes are starting <strong>27 January 2027</strong>. Enquire on WhatsApp to secure your monthly package.</p>
+      <div class="disclaimer"><strong>Important notice:</strong> Faircode is an independent tutoring initiative. Faircode is not affiliated with, endorsed by, or in partnership with the University of Johannesburg (UJ). These are privately offered extra lessons facilitated by an individual who has previously studied and passed the relevant modules. The tutorials are supplementary academic support and are not official UJ classes or teaching services.</div>
+      <a class="pill" href="https://wa.me/27710129549?text=Hi%20Faircode%2C%20I%27d%20like%20to%20enquire%20about%20the%20tutorials%20starting%2027%20January%202027.">Chat to Faircode on WhatsApp ↗</a>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><a class="brand" href="#" aria-label="Faircode Tutorials home"><img src="faircode-logo-transparent.png" alt="Faircode Tutorials logo"></a><span>Independent tutorials · Computer Sciences & Informatics</span><span>© 2027 Faircode. All rights reserved.</span></div></footer>
+  <script>
+    const search = document.getElementById('search');
+    const category = document.getElementById('category');
+    const price = document.getElementById('price');
+    const cards = [...document.querySelectorAll('.package')];
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    function filterPackages(){
+      const term = search.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(card => {
+        const matchesText = card.dataset.name.toLowerCase().includes(term);
+        const matchesCategory = category.value === 'all' || card.dataset.category === category.value;
+        const matchesPrice = price.value === 'all' || price.value === '300';
+        const visible = matchesText && matchesCategory && matchesPrice;
+        card.style.display = visible ? 'flex' : 'none';
+        if(visible) shown++;
+      });
+      count.textContent = `${shown} package${shown === 1 ? '' : 's'} available`;
+      empty.style.display = shown ? 'none' : 'block';
+    }
+    [search,category,price].forEach(el => el.addEventListener('input',filterPackages));
+    document.getElementById('clear').addEventListener('click',()=>{
+      search.value='';category.value='all';price.value='all';filterPackages();
+    });
+  </script>
+</body>
+</html>
